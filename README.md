@@ -19,17 +19,7 @@ Two ways to use the system:
 
 ## Method
 
-```mermaid
-flowchart LR
-    V[Video 60 fps] --> A[Extract audio]
-    A --> M[16 kHz, pre-emphasis<br/>window 534, hop 267<br/>40 log-mel bands]
-    V --> L[MediaPipe FaceMesh<br/>468 points → 40 lip points]
-    L --> C[Centre on mouth<br/>MaxAbs scaling]
-    M --> Z[z-score]
-    Z --> N[MLP 40 → 1024 → 1024 → 80<br/>sigmoid + dropout]
-    C -. target .-> N
-    N --> R[Render points → video<br/>+ audio]
-```
+![Speech-to-landmark pipeline](docs/figures/pipeline.png)
 
 - **Data.** DS-1: 115 Mandarin words covering common mouth shapes (≈ 5 min, 16,496 frames). DS-2: sentences from the NTPU Voicebank corpus covering common initial/final combinations (≈ 16 min, 59,991 frames). Both were recorded by the same speaker.
 - **Audio–video alignment.** Audio is resampled to 16 kHz, pre-emphasized, and analysed with a 534-sample window (33.75 ms) and a 267-sample hop, giving 60 feature frames per second — one per video frame. 40 mel bands, log, z-score.
