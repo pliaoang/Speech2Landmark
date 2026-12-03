@@ -1,6 +1,6 @@
 # A Study on Lip Video Generation Driven by Speech Signals and Text
 
-> **Course:** Senior Project I & II (U3094 / U3211), National Taipei University, Sep 2022 – Jun 2023  |  Team of 4  |  Speech and Multimedia Signal Processing Lab, advised by Prof. Chen-Yu Chiang
+> **Course:** Senior Project I & II (U3094 / U3211), National Taipei University, Sep 2022 – Jun 2023
 
 This project generates lip animation from speech. Audio is converted to log-mel features and a fully-connected network predicts, frame by frame at 60 fps, the (x, y) positions of **40 lip landmarks** extracted with MediaPipe FaceMesh. Combined with the lab's Mandarin TTS toolkit (SLMTK), the same model turns **text → speech → lip video**. About five minutes of recordings are enough to build a speaker's model.
 
