@@ -79,7 +79,7 @@ def mel_spec(src_path, dest_path):
 def landmark(*args):
     src_path, dest_path, frame_idx = args
 
-    # 嘴唇座標點邊號
+    # MediaPipe FaceMesh indices of the 40 lip landmarks
     lipsLMInfo = [0, 13, 14, 17, 37, 39, 40, 61, 78, 80, 81, 82, 84, 87, 88, 91, 95, 146, 178, 181, 185,
                   191, 267, 269, 270, 291, 308, 310, 311, 312, 314, 317, 318, 321, 324, 375, 402, 405, 409, 415]
 
@@ -129,7 +129,7 @@ def merge_mel_with_norm(src_path):
 
     print("Shape of mel after merge: ", mel_all.shape)
 
-    # 標準化 mel spec
+    # Standardize the mel spectrogram (z-score)
     # instantiate StandardScaler
     scaler = StandardScaler()
     # Apply z-scorce
@@ -164,8 +164,8 @@ def merge_landmark_move_center_with_norm(src_path):
 
     print("Landmark move to center Done")
     
-    # 標準化 mel spec
-    # instantiate StandardScaler
+    # Normalize landmarks to [-1, 1]
+    # instantiate MaxAbsScaler
     scaler = MaxAbsScaler()
     # scaler = MinMaxScaler()
     # scaler = StandardScaler()

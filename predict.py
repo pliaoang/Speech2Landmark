@@ -100,11 +100,11 @@ def mel_spec(src_path, dest_path):
     log_mel = log_mel[:-1, :]
 
     
-    # 讀取StandardScaler物件
+    # Load the StandardScaler fitted on the training set
     with open("scaler_mel.pkl", "rb") as f:
             zscore = pickle.load(f)
 
-    # 資料標準化
+    # Standardize the features
     log_mel = zscore.fit_transform(log_mel)
 
     # save data
@@ -116,7 +116,7 @@ def mel_spec(src_path, dest_path):
 def landmark(*args):
     src_path, dest_path, frame_idx = args
 
-    # 嘴唇座標點邊號
+    # MediaPipe FaceMesh indices of the 40 lip landmarks
     lipsLMInfo = [0, 13, 14, 17, 37, 39, 40, 61, 78, 80, 81, 82, 84, 87, 88, 91, 95, 146, 178, 181, 185,
                   191, 267, 269, 270, 291, 308, 310, 311, 312, 314, 317, 318, 321, 324, 375, 402, 405, 409, 415]
 
@@ -170,8 +170,8 @@ def landmark(*args):
 
     print("Landmark move to center Done")
     
-    # 歸一化 landmark to [-1,1]
-    # 讀取 MaxAbs scaler 物件
+    # Normalize landmarks to [-1, 1]
+    # Load the MaxAbsScaler fitted on the training set
     with open("scaler_landmark.pkl", "rb") as f:
             maxabs = pickle.load(f)
             
@@ -183,7 +183,7 @@ def landmark(*args):
     
 def calling_model(mel, landmark,landmark_hat,ckpt):
     # load model
-    # 載入 checkpoint
+    # Load the checkpoint
     model = NetWork.load_from_checkpoint(ckpt, map_location=torch.device('cpu'))
     # disable randomness, dropout, etc...
     model.eval()
@@ -213,11 +213,11 @@ def landmark_to_frame(src_path, dest_path):
     height = 300
     # mid point of FHD plot => (540, 960)
     lines = np.load(src_path)
-    # 讀取 MaxAbs scaler 物件
+    # Load the MaxAbsScaler fitted on the training set
     with open("scaler_landmark.pkl", "rb") as f:
         zscore = pickle.load(f)
 
-    # 資料還原
+    # Undo the normalization
     lines = zscore.inverse_transform(lines)
     # each loop for one image
     for idx, line in enumerate(lines):
@@ -258,16 +258,16 @@ def frame_to_video(src_path, dest_path):
     
     
 def add_sound_track(vid_path, dest_path, aud_path):
-    # 讀取影片
+    # Load the video
     video = VideoFileClip(vid_path)
 
-    # 讀取音頻文件
+    # Load the audio file
     audio = AudioFileClip(aud_path)
 
-    # 添加音頻到影片中
+    # Attach the audio track to the video
     video = video.set_audio(audio)
 
-    # 寫入新文件
+    # Write the new file
     video.write_videofile(f"{dest_path}", fps=video.fps)
 
     
@@ -316,11 +316,11 @@ if __name__ == "__main__":
     
     
     
-    # # 這個是刪除 predict 和 predict 下所有的東西
+    # # Remove the predict/ folder and everything in it
     # shutil.rmtree("predict")
     
-    # # 這個可以一次創建所有需要的資料夾
-    # # 然後把要 testing 的影片放到 video 裡
+    # # Create all required folders at once,
+    # # then put the test videos into predict/video
     # folderList = ['video', 'audio', 'mel', 'landmark', 'landmark_hat', 'frame', 'frame_hat', 'video_no_snd', 'video_no_snd_hat', 'video_with_snd', 'video_with_snd_hat']
     # for folder in folderList: 
     #     os.makedirs(f"predict/{folder}")

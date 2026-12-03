@@ -1,0 +1,10 @@
+# Originally developed with Python 3.7.16
+torch
+pytorch-lightning==1.9.5
+tensorboard
+numpy
+scikit-learn
+librosa
+mediapipe
+opencv-python
+moviepy<2.0

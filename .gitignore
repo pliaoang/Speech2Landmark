@@ -4,3 +4,6 @@
 /expt_n_hidden
 /general
 /predict
+__pycache__/
+*.pyc
+desktop.ini
